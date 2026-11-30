@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <title>2. شرح sessionStorage - Khaled</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      max-width: 520px;
+      margin: 40px auto;
+      background: #eef2f6;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid #1d4ed8;
+    }
+
+    input,
+    textarea,
+    button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin: 8px 0;
+      font-size: 15px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-family: Tahoma, sans-serif;
+    }
+
+    button {
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+
+    .badge {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 5px 12px;
+      border-radius: 6px;
+      display: inline-block;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+      <a href="kh_index.html" style="color: #1d4ed8; text-decoration: none; font-size: 14px; font-weight: bold;">←
+        العودة إلى الصفحة الرئيسية</a>
+    </div>
+    <h2>تطبيق sessionStorage: حفظ صفحة مؤقتة - Khaled</h2>
+    <p>عدد مرات تحديث هذا التبويب: <span class="badge" id="khVisitCounter">0</span></p>
+    <p>اكتب بياناتك، اضغط F5 (ستبقى)، ثم افتح نفس الرابط في تبويب جديد (ستبدأ من الصفر).</p>
+
+    <input type="text" id="khFullName" placeholder="اكتب الاسم الكامل..." oninput="saveTempDraft()" />
+    <textarea id="khNotes" rows="4" placeholder="اكتب ملاحظاتك المؤقتة هنا..." oninput="saveTempDraft()"></textarea>
+    <button onclick="sendAndClearSession()">إرسال النموذج ومسح الجلسة</button>
+  </div>
+
+  <script>
+    const VISIT_KEY = "kh_tab_reloads";
+    const NAME_KEY = "kh_draft_name";
+    const NOTES_KEY = "kh_draft_notes";
+
+    // 1. قراءة قيمة العداد المحفوظة سابقًا من sessionStorage
+    let storedVisits = sessionStorage.getItem(VISIT_KEY);
+    let visitCount;
+
+    if (storedVisits === null) {
+      visitCount = 0;
+    } else {
+      visitCount = Number(storedVisits);
+    }
+
+    visitCount = visitCount + 1;
+    sessionStorage.setItem(VISIT_KEY, visitCount);
+    document.getElementById("khVisitCounter").textContent = visitCount;
+
+    // 2. استرجاع المسودة عند تحديث الصفحة
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("khFullName").value = sessionStorage.getItem(NAME_KEY) || "";
+      document.getElementById("khNotes").value = sessionStorage.getItem(NOTES_KEY) || "";
+    });
+
+    // 3. الحفظ الفوري أثناء الكتابة
+    function saveTempDraft() {
+      sessionStorage.setItem(NAME_KEY, document.getElementById("khFullName").value);
+      sessionStorage.setItem(NOTES_KEY, document.getElementById("khNotes").value);
+    }
+
+    // 4. مسح بيانات الجلسة عند الإرسال
+    function sendAndClearSession() {
+      alert("تم إرسال البيانات بنجاح!");
+      sessionStorage.clear();
+      document.getElementById("khFullName").value = "";
+      document.getElementById("khNotes").value = "";
+    }
+  </script>
+</body>
+
+</html>

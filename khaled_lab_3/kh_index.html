@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <title>معمل الويب 3: تخزين البيانات ومكتبة jQuery - Khaled</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #1e293b;
+      background-color: #eef2f6;
+      margin: 0;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 35px 45px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .header-academic {
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 18px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .university-title {
+      font-size: 15px;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .course-title {
+      font-size: 22px;
+      color: #0f172a;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .lab-title {
+      font-size: 18px;
+      color: #0f766e;
+      font-weight: bold;
+    }
+
+    .intro-paragraph {
+      margin-bottom: 25px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-right: 4px solid #0f766e;
+      padding: 14px 18px;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .modules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .module-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 20px 24px;
+      background-color: #ffffff;
+    }
+
+    .module-card.c1 {
+      border-right: 5px solid #0f766e;
+    }
+
+    .module-card.c2 {
+      border-right: 5px solid #1d4ed8;
+    }
+
+    .module-card.c3 {
+      border-right: 5px solid #6d28d9;
+    }
+
+    .module-card.c4 {
+      border-right: 5px solid #0369a1;
+    }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .module-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0;
+      color: #1e293b;
+    }
+
+    .module-badge {
+      font-size: 13px;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 3px 10px;
+      border-radius: 4px;
+      color: #475569;
+      direction: ltr;
+    }
+
+    .module-desc {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 15px;
+    }
+
+    .btn-practical {
+      display: inline-block;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 18px;
+      font-size: 14px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .btn-c1 {
+      background-color: #0f766e;
+    }
+
+    .btn-c1:hover {
+      background-color: #115e59;
+    }
+
+    .btn-c2 {
+      background-color: #1d4ed8;
+    }
+
+    .btn-c2:hover {
+      background-color: #1e40af;
+    }
+
+    .btn-c3 {
+      background-color: #6d28d9;
+    }
+
+    .btn-c3:hover {
+      background-color: #5b21b6;
+    }
+
+    .btn-c4 {
+      background-color: #0369a1;
+    }
+
+    .btn-c4:hover {
+      background-color: #075985;
+    }
+
+    .footer-academic {
+      margin-top: 35px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 14px;
+      color: #64748b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="header-academic">
+      <div class="university-title">جامعة العلوم والتكنولوجيا | قسم تقنية المعلومات وحوسبة الويب</div>
+      <div class="course-title">مقرر: تقنيات وتطوير تطبيقات الويب (Web Technologies)</div>
+      <div class="lab-title">المعمل الثالث: معمارية حفظ الحالة (Web Storage & Cookies) وأساسيات مكتبة (jQuery) - Khaled</div>
+    </div>
+
+    <div class="intro-paragraph">
+      <strong>بوابة التطبيقات العملية:</strong>
+      تضم هذه الصفحة الواجهات التطبيقية التفاعلية لوحدات المعمل الثالث، حيث يمكن الانتقال مباشرة إلى كل تطبيق عملي وتجربة آليات تخزين البيانات والتعامل مع عناصر الصفحة.
+    </div>
+
+    <div class="modules-list">
+
+      <div class="module-card c1">
+        <div class="module-header">
+          <h3 class="module-title">1. التخزين المحلي الدائم (localStorage API)</h3>
+          <span class="module-badge">kh_1.html</span>
+        </div>
+        <div class="module-desc">
+          تطبيق التخزين الدائم على جانب العميل لحفظ قائمة مهام الطالب واسترجاعها حتى بعد إغلاق المتصفح وإعادة فتحه باستخدام دوال JSON.
+        </div>
+        <a href="kh_1.html" class="btn-practical btn-c1">فتح التطبيق العملي: قائمة مهام الطالب ➔</a>
+      </div>
+
+      <div class="module-card c2">
+        <div class="module-header">
+          <h3 class="module-title">2. تخزين بيانات الجلسة المؤقتة (sessionStorage API)</h3>
+          <span class="module-badge">kh_2.html</span>
+        </div>
+        <div class="module-desc">
+          تطبيق حفظ المسودة المؤقتة داخل تبويب المتصفح الواحد، وحساب مرات تحديث الصفحة مع المسح التلقائي عند إغلاق التبويب أو الإرسال.
+        </div>
+        <a href="kh_2.html" class="btn-practical btn-c2">فتح التطبيق العملي: حفظ المسودة المؤقتة ➔</a>
+      </div>
+
+      <div class="module-card c3">
+        <div class="module-header">
+          <h3 class="module-title">3. ملفات تعريف الارتباط (HTTP Cookies)</h3>
+          <span class="module-badge">kh_cookes.html</span>
+        </div>
+        <div class="module-desc">
+          تطبيق إنشاء وقراءة وحذف الكوكيز بعمر زمني محدد (30 ثانية) لحفظ تفضيلات المستخدم وتبديل مظهر الصفحة.
+        </div>
+        <a href="kh_cookes.html" class="btn-practical btn-c3">فتح التطبيق العملي: تفضيلات المستخدم بعمر زمني ➔</a>
+      </div>
+
+      <div class="module-card c4">
+        <div class="module-header">
+          <h3 class="module-title">4. أساسيات ومعمارية مكتبة (jQuery Fundamentals)</h3>
+          <span class="module-badge">kh_3.html</span>
+        </div>
+        <div class="module-desc">
+          تطبيق اختيار العناصر وتغيير النصوص والأنماط وتنفيذ التأثيرات الحركية وإدارة العناصر الديناميكية باستخدام مكتبة jQuery.
+        </div>
+        <a href="kh_3.html" class="btn-practical btn-c4">فتح التطبيق العملي: معمل jQuery التفاعلي ➔</a>
+      </div>
+
+    </div>
+
+    <div class="footer-academic">
+      Khaled
+    </div>
+
+  </div>
+
+</body>
+
+</html>

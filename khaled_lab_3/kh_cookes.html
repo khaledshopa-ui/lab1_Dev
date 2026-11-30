@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <title>3. شرح Cookies - Khaled</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      max-width: 540px;
+      margin: 40px auto;
+      background: #eef2f6;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid #6d28d9;
+    }
+
+    select,
+    input,
+    button {
+      padding: 10px;
+      font-size: 15px;
+      margin: 5px 0;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-family: Tahoma, sans-serif;
+    }
+
+    button {
+      background: #6d28d9;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #5b21b6;
+    }
+
+    button.danger {
+      background: #be123c;
+    }
+
+    button.danger:hover {
+      background: #9f1239;
+    }
+
+    pre {
+      background: #1e293b;
+      color: #a7f3d0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      direction: ltr;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+      <a href="kh_index.html" style="color: #6d28d9; text-decoration: none; font-size: 14px; font-weight: bold;">←
+        العودة إلى الصفحة الرئيسية</a>
+    </div>
+    <h2>تطبيق Cookies: تفضيلات المستخدم بعمر زمني - Khaled</h2>
+    <p>سيتم حفظ الكوكي لمدة <strong>30 ثانية</strong> فقط لتجربة انتهاء الصلاحية.</p>
+
+    <input type="text" id="khUsername" placeholder="اسم المستخدم" />
+    <select id="khThemeSelect">
+      <option value="light">الوضع النهاري (Light)</option>
+      <option value="dark">الوضع الليلي (Dark)</option>
+    </select>
+    <br>
+    <button onclick="saveKhPreferences()">حفظ الكوكيز (30 ثانية)</button>
+    <button onclick="displayKhCookies()">تحديث العرض</button>
+    <button class="danger" onclick="removeKhCookies()">حذف الكوكيز فورًا</button>
+    <button onclick="runCookieDemo()">محاكاة خطر الكوكي</button>
+
+    <h4>محتوى document.cookie الحالي:</h4>
+    <pre id="khCookieOutput">لا توجد كوكيز محفوظة</pre>
+  </div>
+
+  <script>
+    function createKhCookie(name, value, maxAgeSeconds) {
+      document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; max-age=${maxAgeSeconds}; path=/`;
+    }
+
+    function readKhCookie(name) {
+      const cookies = document.cookie.split("; ");
+      for (let item of cookies) {
+        const [key, val] = item.split("=");
+        if (decodeURIComponent(key) === name) {
+          return decodeURIComponent(val);
+        }
+      }
+      return null;
+    }
+
+    function saveKhPreferences() {
+      const user = document.getElementById("khUsername").value.trim() || "زائر";
+      const theme = document.getElementById("khThemeSelect").value;
+
+      createKhCookie("kh_user_name", user, 30);
+      createKhCookie("kh_site_theme", theme, 30);
+
+      applyKhTheme();
+      displayKhCookies();
+    }
+
+    function removeKhCookies() {
+      createKhCookie("kh_user_name", "", 0);
+      createKhCookie("kh_site_theme", "", 0);
+      createKhCookie("kh_track_info", "", 0);
+      applyKhTheme();
+      displayKhCookies();
+    }
+
+    function applyKhTheme() {
+      const theme = readKhCookie("kh_site_theme");
+      if (theme === "dark") {
+        document.body.style.background = "#1e293b";
+      } else {
+        document.body.style.background = "#eef2f6";
+      }
+    }
+
+    function displayKhCookies() {
+      const output = document.getElementById("khCookieOutput");
+      if (document.cookie !== "") {
+        output.textContent = document.cookie;
+      } else {
+        output.textContent = "لا توجد كوكيز (إما لم تُحفظ أو انتهت مدتها)";
+      }
+    }
+
+    function runCookieDemo() {
+      const currentTime = new Date().toLocaleTimeString();
+      const screenSize = screen.width + "x" + screen.height;
+      const browserLang = navigator.language;
+      const pageUrl = window.location.href;
+
+      const infoValue =
+        "Time=" + currentTime +
+        " | Screen=" + screenSize +
+        " | Lang=" + browserLang +
+        " | URL=" + pageUrl;
+
+      createKhCookie("kh_track_info", infoValue, 30);
+
+      const output = document.getElementById("khCookieOutput");
+
+      if (output !== null) {
+        output.textContent =
+          document.cookie + "\n\n" +
+          "- الوقت: " + currentTime + "\n" +
+          "- مقاس الشاشة: " + screenSize + "\n" +
+          "- لغة المتصفح: " + browserLang + "\n" +
+          "- الرابط الحالي: " + pageUrl + "\n" +
+          "- الرسالة: لا تقبل الكوكيز عشوائيًا في أي موقع؛ فالكوكي قد يُستغل في التتبع أو سرقة الجلسة إذا لم يُحمَ جيدًا.";
+      } else {
+        displayKhCookies();
+      }
+    }
+
+    runCookieDemo();
+    applyKhTheme();
+    displayKhCookies();
+  </script>
+</body>
+
+</html>

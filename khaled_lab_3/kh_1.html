@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>1. شرح localStorage - Khaled</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            max-width: 520px;
+            margin: 40px auto;
+            background: #eef2f6;
+            padding: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid #0f766e;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            font-size: 15px;
+            margin: 5px 0;
+        }
+
+        input {
+            width: 66%;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            background: #0f766e;
+            color: #ffffff;
+        }
+
+        button:hover {
+            background: #115e59;
+        }
+
+        button.danger {
+            background: #be123c;
+        }
+
+        button.danger:hover {
+            background: #9f1239;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        li {
+            background: #f0fdfa;
+            border: 1px solid #ccfbf1;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+            <a href="kh_index.html" style="color: #0f766e; text-decoration: none; font-size: 14px; font-weight: bold;">←
+                العودة إلى الصفحة الرئيسية</a>
+        </div>
+        <h2>تطبيق localStorage: قائمة مهام الطالب - Khaled</h2>
+        <p>أضف مهامك، ثم أعد تحميل الصفحة أو أغلق المتصفح وافتحه مجددًا.</p>
+
+        <input type="text" id="khTaskInput" placeholder="اكتب مهمة جديدة..." />
+        <button onclick="createTask()">إضافة</button>
+        <button class="danger" onclick="clearTasks()">مسح الكل</button>
+        <ul id="khTaskList"></ul>
+    </div>
+
+    <script>
+        // مفتاح التخزين الخاص في localStorage
+        const TASKS_KEY = "khaled_student_tasks";
+
+        function loadTasks() {
+            const savedData = localStorage.getItem(TASKS_KEY);
+            if (savedData !== null) {
+                return JSON.parse(savedData);
+            } else {
+                return [];
+            }
+        }
+
+        function displayTasks() {
+            const tasksArray = loadTasks();
+            const listElement = document.getElementById("khTaskList");
+            listElement.innerHTML = "";
+
+            for (let i = 0; i < tasksArray.length; i++) {
+                const currentTask = tasksArray[i];
+                const li = document.createElement("li");
+                li.innerHTML = `
+                    <span>${currentTask}</span>
+                    <button class="danger" onclick="removeTask(${i})">حذف</button>
+                `;
+                listElement.appendChild(li);
+            }
+        }
+
+        // إضافة مهمة وحفظها
+        function createTask() {
+            const inputField = document.getElementById("khTaskInput");
+            const taskText = inputField.value.trim();
+            if (!taskText) return;
+
+            const tasksArray = loadTasks();
+            tasksArray.push(taskText);
+            localStorage.setItem(TASKS_KEY, JSON.stringify(tasksArray));
+
+            inputField.value = "";
+            displayTasks();
+        }
+
+        // حذف مهمة محددة
+        function removeTask(index) {
+            const tasksArray = loadTasks();
+            tasksArray.splice(index, 1);
+            localStorage.setItem(TASKS_KEY, JSON.stringify(tasksArray));
+            displayTasks();
+        }
+
+        // مسح جميع المهام
+        function clearTasks() {
+            localStorage.removeItem(TASKS_KEY);
+            displayTasks();
+        }
+
+        // استرجاع وعرض المهام عند فتح الصفحة
+        displayTasks();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <title>4. أساسيات jQuery - Khaled</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      max-width: 560px;
+      margin: 40px auto;
+      background: #eef2f6;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid #0369a1;
+    }
+
+    .demo-box {
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: center;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .highlight-mode {
+      background: #fef08a;
+      border-color: #eab308;
+      color: #713f12;
+      transform: scale(1.02);
+    }
+
+    input,
+    button {
+      padding: 10px;
+      font-size: 14px;
+      margin: 4px 2px;
+      border-radius: 6px;
+      font-family: Tahoma, sans-serif;
+    }
+
+    input {
+      width: 65%;
+      border: 1px solid #cbd5e1;
+    }
+
+    button {
+      background: #0369a1;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #075985;
+    }
+
+    button.secondary {
+      background: #475569;
+    }
+
+    button.danger {
+      background: #be123c;
+      padding: 6px 10px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    li {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+      <a href="kh_index.html" style="color: #0369a1; text-decoration: none; font-size: 14px; font-weight: bold;">←
+        العودة إلى الصفحة الرئيسية</a>
+    </div>
+
+    <h2>تطبيق jQuery: التلاعب بالعناصر والأحداث - Khaled</h2>
+    <p>جرّب أزرار التحكم لتطبيق دوال jQuery على الصندوق التفاعلي والقائمة الديناميكية.</p>
+
+    <div id="khTargetBox" class="demo-box">
+      مرحبًا بك في معمل مكتبة jQuery التفاعلي
+    </div>
+
+    <div>
+      <button id="khChangeTextBtn">تغيير النص</button>
+      <button id="khToggleStyleBtn">تبديل التنسيق</button>
+      <button id="khFadeBtn" class="secondary">تلاشي (Fade)</button>
+      <button id="khSlideBtn" class="secondary">انزلاق (Slide)</button>
+    </div>
+
+    <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;">
+
+    <input type="text" id="khDynamicInput" placeholder="أضف عنصرًا ديناميكيًا للقائمة..." />
+    <button id="khAddItemBtn">إضافة عنصر</button>
+    <ul id="khDynamicList">
+      <li>
+        <span>عنصر افتراضي تجريبي</span>
+        <button class="danger kh-remove-btn">حذف</button>
+      </li>
+    </ul>
+  </div>
+
+  <script src="jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $("#khChangeTextBtn").on("click", function () {
+        $("#khTargetBox").text("تم تحديث النص بنجاح باستخدام دالة text() في jQuery!");
+      });
+
+      $("#khToggleStyleBtn").on("click", function () {
+        $("#khTargetBox").toggleClass("highlight-mode");
+      });
+
+      $("#khFadeBtn").on("click", function () {
+        $("#khTargetBox").fadeToggle(400);
+      });
+
+      $("#khSlideBtn").on("click", function () {
+        $("#khTargetBox").slideToggle(400);
+      });
+
+      $("#khAddItemBtn").on("click", function () {
+        const itemText = $("#khDynamicInput").val().trim();
+        if (itemText !== "") {
+          $("#khDynamicList").append(
+            `<li><span>${itemText}</span><button class="danger kh-remove-btn">حذف</button></li>`
+          );
+          $("#khDynamicInput").val("");
+        }
+      });
+
+      $("#khDynamicList").on("click", ".kh-remove-btn", function () {
+        $(this).parent().fadeOut(250, function () {
+          $(this).remove();
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
